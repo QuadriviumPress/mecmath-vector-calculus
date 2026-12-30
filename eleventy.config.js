@@ -1,3 +1,4 @@
+import { addReader } from '@quadriviumpress/eleventy-reader';
 // GitHub Pages serves this project site under a path prefix. Vercel serves at
 // domain root, so it builds with no prefix — detected via VERCEL env var.
 import config from './lib/config.js';
@@ -5,6 +6,7 @@ import config from './lib/config.js';
 const PATH_PREFIX = process.env.VERCEL ? '/' : config.pathPrefix;
 
 export default function (eleventyConfig) {
+  addReader(eleventyConfig, 'latex');
   eleventyConfig.setUseGitIgnore(false);
 
   eleventyConfig.addWatchTarget(`./${config.srcRoot}/`);
