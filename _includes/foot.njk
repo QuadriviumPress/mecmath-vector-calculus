@@ -2,7 +2,9 @@
 <footer>
   <em>{{ site.title }}</em> by
   <a href="{{ site.sourceUrl }}" target="_blank" rel="noopener">{{ site.author }}</a>
-  (<a href="{{ site.libreTextsUrl }}" target="_blank" rel="noopener">LibreTexts</a>), licensed under the
+  {%- if site.libreTextsUrl %}
+  (<a href="{{ site.libreTextsUrl }}" target="_blank" rel="noopener">LibreTexts</a>){% endif %}, licensed under
+  {% if site.licenseUrl.includes('gnu.org') %}the{% endif %}
   <a href="{{ site.licenseUrl }}" rel="license" target="_blank">{{ site.licenseLabel }}</a>.
 </footer>
 

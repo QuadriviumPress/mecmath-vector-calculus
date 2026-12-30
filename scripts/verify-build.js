@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { glob } from 'glob';
 import * as cheerio from 'cheerio';
+import { book } from '@quadriviumpress/eleventy-tools/book.js';
 import config from '../lib/config.js';
 import { parseBook } from '../lib/parse/book.js';
 import { buildModel } from '../lib/model/numbering.js';
@@ -16,7 +17,7 @@ import { checkMath, reportMath } from './check-math.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteDir = path.join(root, '_site');
-const PREFIX = process.env.VERCEL ? '' : config.pathPrefix.replace(/\/+$/, '');
+const PREFIX = book.pathPrefix.replace(/\/+$/, '');
 const CI = !!process.env.CI;
 
 let failures = 0;
@@ -144,10 +145,10 @@ if (!fs.existsSync(reportPath)) {
 } else {
   const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
   if (report.warnings.length === 0) pass('zero build warnings');
-  else if (report.warnings.length <= 10) note(`${report.warnings.length} build warnings (first: ${report.warnings[0]})`);
+  else if (report.warnings.length <= config.maxWarnings) note(`${report.warnings.length} build warnings (first: ${report.warnings[0]})`);
   else fail(`${report.warnings.length} build warnings (first: ${report.warnings[0]})`);
   if (report.unknownConstructs.length === 0) pass('zero unknown LaTeX constructs');
-  else if (report.unknownConstructs.length <= 40) {
+  else if (report.unknownConstructs.length <= config.maxUnknownConstructs) {
     note(`${report.unknownConstructs.length} unknown LaTeX constructs (renderer gaps)`);
   } else {
     fail(`unknown LaTeX constructs: ${report.unknownConstructs.map(u => u.command).join(', ')}`);

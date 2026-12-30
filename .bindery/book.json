@@ -1,0 +1,9 @@
+{
+  "name": "mecmath-vector-calculus",
+  "family": "latex",
+  "title": "Vector Calculus",
+  "author": "Michael Corral",
+  "license": "GNU FDL 1.2",
+  "siteUrl": "https://quadriviumpress.com/mecmath-vector-calculus/",
+  "repositoryUrl": "https://github.com/QuadriviumPress/mecmath-vector-calculus"
+}

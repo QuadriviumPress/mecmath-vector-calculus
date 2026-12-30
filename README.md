@@ -40,7 +40,7 @@ npm run serve    # http://localhost:4000/mecmath-vector-calculus/
 ## Deployment
 
 Pushes to `main` deploy to GitHub Pages at
-https://quadriviumpress.github.io/mecmath-vector-calculus/
+https://quadriviumpress.com/mecmath-vector-calculus/
 
 ## Attribution
 
