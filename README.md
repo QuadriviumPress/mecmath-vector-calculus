@@ -26,7 +26,8 @@ scripts/                   figure conversion (incl. MetaPost), search, verify, C
 ## Developing
 
 Requires Node ≥ 22. For figure conversion also install TeX Live plus
-`ghostscript`, `dvisvgm`, `mpost`, and `mupdf-tools`.
+`ghostscript`, `dvisvgm`, `texlive-metapost`, and `mupdf-tools`. The MetaPost
+support files are required alongside the `mpost` executable to rebuild figures from source.
 
 ```sh
 npm ci
