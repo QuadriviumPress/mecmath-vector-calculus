@@ -76,7 +76,7 @@ function compileMetaPost() {
     if (fs.existsSync(out0) && fs.statSync(out0).mtimeMs >= mpMtime) continue;
     const res = run('mpost', ['-tex=latex', mp], srcDir, {
       TEX: 'latex',
-      MPINPUTS: metapostInputs,
+      MPINPUTS: metapostInputs + (process.env.MPINPUTS || ''),
     });
     if (res.status === 0 && fs.existsSync(out0)) built += 1;
   }
